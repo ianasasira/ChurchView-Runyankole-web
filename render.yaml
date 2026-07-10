@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: rrbible
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd web && gunicorn --bind 0.0.0.0:$PORT --workers 2 --timeout 120 server:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PORT
+        value: 5000

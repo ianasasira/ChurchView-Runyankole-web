@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebaibbele ry'Runyankole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <button id="sidebar-toggle" class="icon-btn" title="Collapse sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+        <div class="sidebar-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Ebaibbele</span>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Search verses..." autocomplete="off">
+        <div id="search-results" class="search-dropdown"></div>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-section" data-category="ot-law">
+          <button class="nav-section-header">
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>Law</span>
+            <span class="nav-count">5</span>
+          </button>
+          <div class="nav-section-items" id="books-ot-law"></div>
+        </div>
+        <div class="nav-section" data-category="ot-history">
+          <button class="nav-section-header">
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>History</span>
+            <span class="nav-count">12</span>
+          </button>
+          <div class="nav-section-items" id="books-ot-history"></div>
+        </div>
+        <div class="nav-section" data-category="ot-poetry">
+          <button class="nav-section-header">
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>Poetry</span>
+            <span class="nav-count">5</span>
+          </button>
+          <div class="nav-section-items" id="books-ot-poetry"></div>
+        </div>
+        <div class="nav-section" data-category="ot-prophets">
+          <button class="nav-section-header">
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>Prophets</span>
+            <span class="nav-count">17</span>
+          </button>
+          <div class="nav-section-items" id="books-ot-prophets"></div>
+        </div>
+        <div class="nav-section" data-category="nt-gospels">
+          <button class="nav-section-header">
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>Gospels & Acts</span>
+            <span class="nav-count">5</span>
+          </button>
+          <div class="nav-section-items" id="books-nt-gospels"></div>
+        </div>
+        <div class="nav-section" data-category="nt-epistles">
+          <button class="nav-section-header">
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>Epistles</span>
+            <span class="nav-count">21</span>
+          </button>
+          <div class="nav-section-items" id="books-nt-epistles"></div>
+        </div>
+        <div class="nav-section" data-category="nt-revelation">
+          <button class="nav-section-header">
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>Revelation</span>
+            <span class="nav-count">1</span>
+          </button>
+          <div class="nav-section-items" id="books-nt-revelation"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="footer-section">
+          <div class="footer-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Favorites</span>
+          </div>
+          <div id="favorites-list" class="footer-items"></div>
+        </div>
+        <div class="footer-section">
+          <div class="footer-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Recent</span>
+          </div>
+          <div id="recent-list" class="footer-items"></div>
+        </div>
+      </div>
+    </aside>
+
+    <button id="sidebar-expand" class="sidebar-expand-btn" title="Expand sidebar" style="display:none;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+    </button>
+
+    <div id="main" class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div id="breadcrumb" class="breadcrumb">
+            <span class="breadcrumb-item">Select a book</span>
+          </div>
+        </div>
+        <div class="topbar-center">
+          <div class="live-toggle-group">
+            <button id="btn-live" class="live-toggle" title="Toggle live projection (L)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Live</span>
+              <span id="live-indicator" class="live-indicator"></span>
+            </button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-prev" class="icon-btn" title="Previous verse">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button id="btn-next" class="icon-btn" title="Next verse">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="divider-v"></div>
+          <button id="btn-font-dec" class="icon-btn" title="Decrease font size">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          </button>
+          <button id="btn-font-inc" class="icon-btn" title="Increase font size">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          </button>
+          <div class="divider-v"></div>
+          <button id="btn-theme" class="icon-btn" title="Toggle theme (T)">
+            <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="btn-fullscreen" class="icon-btn" title="Fullscreen (F)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <div class="panel panel-preview">
+          <div class="panel-header">
+            <span class="panel-label">Preview</span>
+            <div class="panel-actions">
+              <button id="btn-copy" class="text-btn" title="Copy">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+              <button id="btn-fav" class="text-btn" title="Add to favorites">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Save
+              </button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="chapter-selector" class="chapter-selector" style="display:none;">
+              <div class="chapter-selector-header">
+                <span id="chapter-book-name" class="chapter-book-name"></span>
+              </div>
+              <div id="chapter-list" class="chapter-grid"></div>
+            </div>
+            <div id="verse-list-container" style="display:none;">
+              <div class="verse-list-header">
+                <button id="btn-back-chapters" class="text-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  Chapters
+                </button>
+                <span id="verse-chapter-name" class="verse-chapter-name"></span>
+                <button id="btn-select-all" class="text-btn">Select all</button>
+              </div>
+              <div id="verse-list" class="verse-list"></div>
+            </div>
+            <div id="welcome-preview" class="welcome-state">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <p>Select a book to begin</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-live">
+          <div class="panel-header">
+            <span class="panel-label">
+              Live Output
+              <span id="live-badge" class="live-badge" style="display:none;">LIVE</span>
+            </span>
+            <div class="panel-actions">
+              <span id="live-reference" class="live-ref"></span>
+            </div>
+          </div>
+          <div class="panel-body live-body">
+            <div id="live-canvas" class="live-canvas">
+              <div id="welcome-live" class="welcome-live">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <h2>Ebaibbele ry'Runyankole</h2>
+                <p>Select a verse and go live</p>
+              </div>
+              <div id="live-verse-display" class="live-verse-display" style="display:none;">
+                <div id="live-verse-content" class="live-verse-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
